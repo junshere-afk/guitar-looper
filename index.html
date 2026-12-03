@@ -28,7 +28,7 @@
   <main class="app" id="appShell" tabindex="-1">
     <header class="topbar">
       <div class="heading-group"><div><h1>Guitar Looper</h1></div>
-      <nav class="mode-tabs" aria-label="모드"><button id="copyTab" type="button" aria-pressed="true"><span aria-hidden="true">🎸</span> 카피 모드</button><button id="recordTab" type="button" aria-pressed="false"><span aria-hidden="true">🎙</span> 녹음 &amp; 모니터</button><button id="practiceTab" type="button" aria-pressed="false">연습 모드</button></nav></div><div class="header-actions"><div class="shortcuts-wrap"><button id="shortcutsBtn" type="button" aria-expanded="false" aria-controls="shortcutsMenu">⌨ 단축키</button><div id="shortcutsMenu" class="shortcuts-menu" hidden><div class="shortcuts-head"><strong>단축키</strong><button id="shortcutsClose" type="button" aria-label="단축키 닫기">×</button></div><p>[ / ] A·B 지정 · Shift+] B 취소 · \ 자유재생</p><p>O / P A −/+0.1초 · ← / → 5초 이동 · Backspace A 이동</p><p>↑ / ↓ 볼륨 · X / C 속도 · Z 속도 초기화</p><p>M 인덱스 저장 · 1~0 인덱스 이동 · Ctrl/⌘+Z 인덱스 실행 취소</p><p>연습 모드: Page Up / Page Down 이전·다음 곡</p><p>R 녹음 시작/정지 · T 마지막 녹음 재생/일시정지</p><p>녹음물 선택 시 Space 재생/일시정지 · ← / → 이동 · ↑ / ↓ 볼륨</p><p>Enter 전체화면 전환 · Esc 전체화면 종료</p></div></div><button id="fullscreenBtn" type="button">전체화면</button></div>
+      <nav class="mode-tabs" aria-label="모드"><button id="copyTab" type="button" aria-pressed="true"><span aria-hidden="true">🎸</span> 카피 모드</button><button id="recordTab" type="button" aria-pressed="false"><span aria-hidden="true">🎙</span> 녹음 &amp; 모니터</button><button id="practiceTab" type="button" aria-pressed="false">연습 모드</button></nav></div><div class="header-actions"><div class="shortcuts-wrap"><button id="shortcutsBtn" type="button" aria-expanded="false" aria-controls="shortcutsMenu">⌨ 단축키</button><div id="shortcutsMenu" class="shortcuts-menu" hidden><div class="shortcuts-head"><strong>단축키</strong><button id="shortcutsClose" type="button" aria-label="단축키 닫기">×</button></div><p>[ / ] A·B 지정 · Shift+] B 취소 · \ 자유재생</p><p>O / P A −/+0.1초 · ← / → 5초 이동 · Backspace A 이동 · Home 처음으로</p><p>↑ / ↓ 볼륨 · X / C 속도 · Z 속도 초기화</p><p>M 인덱스 저장 · 1~0 인덱스 이동 · Ctrl/⌘+Z 인덱스 실행 취소</p><p>연습 모드: Page Up / Page Down 이전·다음 곡</p><p>R 녹음 시작/정지 · T 마지막 녹음 재생/일시정지</p><p>녹음물 선택 시 Space 재생/일시정지 · ← / → 이동 · ↑ / ↓ 볼륨</p><p>Enter 전체화면 전환 · Esc 전체화면 종료</p></div></div><button id="fullscreenBtn" type="button">전체화면</button></div>
     </header>
 
     <section class="load-card" aria-label="영상 불러오기">
@@ -52,7 +52,7 @@
     <section class="index-card" aria-label="영상 인덱스">
       <strong>인덱스</strong>
       <div id="indexList" class="index-list" aria-label="저장된 영상 인덱스" aria-live="polite"></div>
-      <div class="index-actions"><label class="index-auto"><input id="indexAutoplay" type="checkbox" checked> 자동 재생</label><button id="addIndexBtn" class="primary" type="button" aria-label="현재 위치를 인덱스로 저장">+</button><button id="deleteIndexBtn" class="danger" type="button" disabled>삭제</button></div>
+      <div class="index-actions"><label class="index-auto"><input id="indexAutoA" type="checkbox"> A점 자동 설정</label><label class="index-auto"><input id="indexAutoplay" type="checkbox" checked> 자동 재생</label><button id="addIndexBtn" class="primary" type="button" aria-label="현재 위치를 인덱스로 저장">+</button><button id="deleteIndexBtn" class="danger" type="button" disabled>삭제</button></div>
     </section>
     <section id="practicePanel" class="practice-card" hidden><div class="practice-head"><strong>연습곡</strong><div class="practice-nav"><button id="practicePrev" type="button" aria-label="이전 곡">◀</button><button id="practiceNext" type="button" aria-label="다음 곡">▶</button></div><div class="practice-layout" role="group" aria-label="목록 배치"><button id="practiceOne" type="button" aria-pressed="true">1열</button><button id="practiceTwo" type="button" aria-pressed="false">2열</button></div><label class="practice-continuous"><input id="practiceStartBeginning" type="checkbox" checked> 처음부터</label><label class="practice-continuous"><input id="practiceContinuous" type="checkbox"> 연속 재생</label><button id="practiceAddYoutube" type="button">+ YouTube</button><button id="practiceAddLocal" type="button">+ 로컬 음원</button><input id="practiceFiles" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav" multiple hidden></div><form id="practiceUrlForm" class="practice-input" hidden><input id="practiceUrl" type="url" placeholder="YouTube URL" aria-label="연습곡 YouTube URL"><button type="submit">추가</button><button id="practiceCancel" type="button">취소</button></form><div id="practiceStatus" class="practice-status" role="status"></div><div id="practiceList" class="practice-list"></div><div id="practiceResize" class="practice-resize" role="separator" tabindex="0" aria-label="연습곡 목록 높이 조절" aria-orientation="horizontal"></div></section>
     <section id="recordPanel" class="record-panel" hidden>
@@ -70,8 +70,8 @@
   </main>
   <script src="https://www.youtube.com/iframe_api"></script>
   <script src="playback-adapters.js"></script>
-  <script src="app.js?v=11"></script>
-  <script src="recorder.js?v=7"></script>
+  <script src="app.js?v=12"></script>
+  <script src="recorder.js?v=8"></script>
   <script src="practice.js?v=4"></script>
 </body>
 </html>
