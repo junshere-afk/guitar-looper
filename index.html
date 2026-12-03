@@ -54,7 +54,7 @@
       <div id="indexList" class="index-list" aria-label="저장된 영상 인덱스" aria-live="polite"></div>
       <div class="index-actions"><label class="index-auto"><input id="indexAutoplay" type="checkbox" checked> 자동 재생</label><button id="addIndexBtn" class="primary" type="button" aria-label="현재 위치를 인덱스로 저장">+</button><button id="deleteIndexBtn" class="danger" type="button" disabled>삭제</button></div>
     </section>
-    <section id="practicePanel" class="practice-card" hidden><div class="practice-head"><strong>연습곡</strong><div class="practice-nav"><button id="practicePrev" type="button" aria-label="이전 곡">◀</button><button id="practiceNext" type="button" aria-label="다음 곡">▶</button></div><div class="practice-layout" role="group" aria-label="목록 배치"><button id="practiceOne" type="button" aria-pressed="true">1열</button><button id="practiceTwo" type="button" aria-pressed="false">2열</button></div><label class="practice-continuous"><input id="practiceContinuous" type="checkbox"> 연속 재생</label><button id="practiceAddYoutube" type="button">+ YouTube</button><button id="practiceAddLocal" type="button">+ 로컬 음원</button><input id="practiceFiles" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav" multiple hidden></div><form id="practiceUrlForm" class="practice-input" hidden><input id="practiceUrl" type="url" placeholder="YouTube URL" aria-label="연습곡 YouTube URL"><button type="submit">추가</button><button id="practiceCancel" type="button">취소</button></form><div id="practiceStatus" class="practice-status" role="status"></div><div id="practiceList" class="practice-list"></div><div id="practiceResize" class="practice-resize" role="separator" tabindex="0" aria-label="연습곡 목록 높이 조절" aria-orientation="horizontal"></div></section>
+    <section id="practicePanel" class="practice-card" hidden><div class="practice-head"><strong>연습곡</strong><div class="practice-nav"><button id="practicePrev" type="button" aria-label="이전 곡">◀</button><button id="practiceNext" type="button" aria-label="다음 곡">▶</button></div><div class="practice-layout" role="group" aria-label="목록 배치"><button id="practiceOne" type="button" aria-pressed="true">1열</button><button id="practiceTwo" type="button" aria-pressed="false">2열</button></div><label class="practice-continuous"><input id="practiceStartBeginning" type="checkbox" checked> 처음부터</label><label class="practice-continuous"><input id="practiceContinuous" type="checkbox"> 연속 재생</label><button id="practiceAddYoutube" type="button">+ YouTube</button><button id="practiceAddLocal" type="button">+ 로컬 음원</button><input id="practiceFiles" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav" multiple hidden></div><form id="practiceUrlForm" class="practice-input" hidden><input id="practiceUrl" type="url" placeholder="YouTube URL" aria-label="연습곡 YouTube URL"><button type="submit">추가</button><button id="practiceCancel" type="button">취소</button></form><div id="practiceStatus" class="practice-status" role="status"></div><div id="practiceList" class="practice-list"></div><div id="practiceResize" class="practice-resize" role="separator" tabindex="0" aria-label="연습곡 목록 높이 조절" aria-orientation="horizontal"></div></section>
     <section id="recordPanel" class="record-panel" hidden>
       <header class="record-header"><strong>녹음</strong><div><span id="recStatus" role="status">입력 연결 안 됨</span> <button id="recSettingsToggle" type="button" aria-expanded="false" aria-controls="recSettings" aria-label="녹음 설정">⚙</button></div></header>
       <div id="recSettings" class="record-settings" hidden>
@@ -70,8 +70,8 @@
   </main>
   <script src="https://www.youtube.com/iframe_api"></script>
   <script src="playback-adapters.js"></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
   <script src="recorder.js?v=7"></script>
-  <script src="practice.js?v=3"></script>
+  <script src="practice.js?v=4"></script>
 </body>
 </html>
