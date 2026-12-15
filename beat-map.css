@@ -2,3 +2,4 @@
 .practice-mode:not(.beat-map-both):not(.beat-map-only) .player-card:not(:fullscreen) .player-wrap{width:100%}
 .beat-map-panel:not(.editing) .beat-map-edit-only,.beat-map-panel:not(.editing) .beat-map-bar-edit{display:none}.beat-map-bar.selected{box-shadow:inset 0 0 0 3px #75aefd}.beat-map-bar.active.selected{border-color:#ffdf67;box-shadow:inset 0 0 0 3px #75aefd}.beat-map-chord .beats i{height:10px;cursor:pointer}.beat-map-chord .beats i.selected-beat{outline:2px solid #9fcaff;background:#488bd2}#bmCorrection{font-size:12px;color:#a9d6ff}
 .bm-follow{display:inline-flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap}.bm-help{font-size:11px;color:#a9bad2;white-space:nowrap}
+.beat-map-bar.anchor .beat-map-chord small::after{content:' ⚓ Anchor';color:#ffdb80;font-weight:bold}
