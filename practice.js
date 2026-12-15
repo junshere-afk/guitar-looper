@@ -14,6 +14,8 @@ const status=text=>{$('practiceStatus').textContent=text};
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(library));return true}catch(e){status('연습곡 목록 저장 실패: '+e.message);return false}}
 function openFiles(){return new Promise((resolve,reject)=>{const req=indexedDB.open(FILE_DB,1);req.onupgradeneeded=()=>req.result.createObjectStore('files');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 async function fileTransaction(mode,action){const db=await openFiles();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('files',mode),req=action(tx.objectStore('files'));tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('파일 저장 작업이 취소되었습니다.'))})}finally{db.close()}}
+window.saveRecordLocalFile=(id,file)=>fileTransaction('readwrite',store=>store.put(file,id));
+window.loadRecordLocalFile=id=>fileTransaction('readonly',store=>store.get(id));
 const uid=()=>crypto.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 const songById=id=>library.songs.find(s=>s.id===id);
 const durationText=n=>Number.isFinite(n)&&n>0?localClock(n):'--:--';
