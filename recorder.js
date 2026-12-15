@@ -9,6 +9,7 @@ const ids={main:'recMain',mic:'recMic',micEnabled:'recMicEnabled',channel:'recCh
 const status=s=>{el('recStatus').textContent=s;el('recStatus').className=s==='입력 연결됨'?'status-connected':s==='녹음 중'?'status-recording':'status-notice'};
 const isRecording=()=>recorder?.state==='recording'||finishing||starting;
 window.isLooperRecording=()=>isRecording();
+window.isLooperTakePlaying=()=>!!currentAudio&&!currentAudio.paused&&!currentAudio.ended;
 const time=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const smooth=(p,v)=>{if(ctx)p.setTargetAtTime(v,ctx.currentTime,.02)};
 const dbGain=v=>10**(Number(v)/20);

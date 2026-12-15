@@ -25,6 +25,7 @@
 </style>
   <link rel="stylesheet" href="beat-map.css?v=5">
 <style>.shortcut-help{color:#c5d6ef}.shortcut-list{display:grid;gap:7px;max-height:52vh;overflow:auto;margin:10px 0}.shortcut-row{display:grid;grid-template-columns:minmax(100px,1fr) minmax(120px,1.4fr);gap:6px;align-items:start}.shortcut-row strong{padding-top:6px}.shortcut-keys{display:flex;gap:4px;flex-wrap:wrap}.shortcut-key,.shortcut-add,.shortcut-remove,.shortcut-actions button{min-height:28px;padding:3px 7px;font-size:12px}.shortcut-key{background:#1b3557;border-color:#5278a7}.shortcut-key.capturing{background:#725525;border-color:#d5aa51}.shortcut-remove{color:#ffb2b2}.shortcut-actions{display:flex;gap:5px;flex-wrap:wrap;border-top:1px solid #38537c;padding-top:9px}</style>
+<style>.app{width:min(calc(1120px / var(--display-scale,1)),calc(100% - 32px))}.display-settings{position:relative}.display-settings summary{cursor:pointer;padding:7px 10px;border:1px solid #3d5680;border-radius:8px;white-space:nowrap}.display-settings-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:21;width:240px;padding:10px;background:#101a2d;border:1px solid #456088;border-radius:8px}.display-settings-menu label{display:flex;align-items:center;gap:6px;margin:5px 0;font-size:12px}.display-settings-menu select{width:auto;padding:4px}.display-settings-menu span{font-size:12px;color:#ffbd99}.fullscreen-exit{display:none}.player-card:fullscreen .fullscreen-exit{display:block;position:absolute;z-index:10;right:12px;bottom:12px;min-height:36px;padding:6px 10px;background:#101a2dcc}@media(max-width:720px){.app{width:calc(100% - 20px)}}</style>
 </head>
 <body>
   <main class="app" id="appShell" tabindex="-1">
@@ -73,10 +74,11 @@
   <script src="https://www.youtube.com/iframe_api"></script>
   <script src="playback-adapters.js"></script>
   <script src="app.js?v=13"></script>
-  <script src="recorder.js?v=8"></script>
+  <script src="recorder.js?v=9"></script>
   <script src="practice.js?v=4"></script>
   <script src="beat-map-core.js?v=3"></script>
   <script src="rhythm-subdivisions.js?v=1"></script>
   <script src="beat-map.js?v=6"></script>
+  <script src="display-settings.js?v=1"></script>
 </body>
 </html>
