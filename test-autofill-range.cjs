@@ -1,0 +1,6 @@
+const assert=require('assert'),core=require('./beat-map-core.js');
+const map={recordMode:'beat',markers:[10,10.5,11,11.5],bars:Array.from({length:12},()=>({beats:4,degree:0,chord:''}))};
+const ab=core.autoFillRange(map,30,{mode:'ab',start:9,end:16});assert.deepStrictEqual(ab.markers.slice(0,4),map.markers);assert.equal(ab.markers.at(-1),16);assert.deepStrictEqual(ab.fillRange,{mode:'ab',start:9,end:16});
+const bounded={...map,...ab};const corrected=core.applyAnchors(bounded,[{bar:0,time:10},{bar:1,time:12.4}],30);assert.equal(corrected.markers.at(-1),16);assert.throws(()=>core.applyAnchors(bounded,[{bar:0,time:8}],30));assert.throws(()=>core.applyAnchors(bounded,[{bar:0,time:10},{bar:1,time:17}],30));
+const bars=core.autoFillRange(map,30,{mode:'bars',bars:2});assert.equal(bars.bars.length,2);assert.equal(bars.markers.at(-1),14);assert.equal(bars.fillRange.end,14);assert.throws(()=>core.autoFillRange(map,30,{mode:'bars',bars:0}));assert.throws(()=>core.autoFillRange(map,30,{mode:'ab',start:10.1,end:16}));assert.equal(core.autoFillRange(map,30,{mode:'end'}).markers.at(-1),30);assert.deepStrictEqual(map.markers,[10,10.5,11,11.5]);
+console.log('Auto Fill ranges, marker preservation and Anchor boundaries passed');
