@@ -31,7 +31,7 @@
   <main class="app" id="appShell" tabindex="-1">
     <header class="topbar">
       <div class="heading-group"><div><h1>Guitar Looper</h1></div>
-      <nav class="mode-tabs" aria-label="모드"><button id="copyTab" type="button" aria-pressed="true"><span aria-hidden="true">🎸</span> 카피 모드</button><button id="recordTab" type="button" aria-pressed="false"><span aria-hidden="true">🎙</span> 녹음 &amp; 모니터</button><button id="practiceTab" type="button" aria-pressed="false">연습 모드</button></nav></div><div class="header-actions"><div class="shortcuts-wrap"><button id="shortcutsBtn" type="button" aria-expanded="false" aria-controls="shortcutsMenu">⌨ 단축키</button><div id="shortcutsMenu" class="shortcuts-menu" hidden><div class="shortcuts-head"><strong>단축키 설정</strong><button id="shortcutsClose" type="button" aria-label="단축키 닫기">×</button></div><p class="shortcut-help">키를 누르면 물리 키 코드로 등록됩니다. F13–F24 풋스위치를 지원하며, 키를 길게 눌러도 한 번만 실행됩니다. Beat Map 선택 중 ←/→/Backspace는 Beat Map 보정에 사용됩니다.</p><div id="shortcutList" class="shortcut-list"></div><div class="shortcut-actions"><button id="shortcutsReset" type="button">기본값 복원</button><button id="shortcutsExport" type="button">JSON 내보내기</button><button id="shortcutsImport" type="button">JSON 가져오기</button><input id="shortcutsFile" type="file" accept="application/json,.json" hidden></div></div></div><button id="fullscreenBtn" type="button">전체화면</button></div>
+      <nav class="mode-tabs" aria-label="모드"><button id="copyTab" type="button" aria-pressed="true"><span aria-hidden="true">🎸</span> 카피 모드</button><button id="recordTab" type="button" aria-pressed="false"><span aria-hidden="true">🎙</span> 녹음 &amp; 모니터</button><button id="practiceTab" type="button" aria-pressed="false">연습 모드</button></nav></div><div class="header-actions"><div class="shortcuts-wrap"><button id="shortcutsBtn" type="button" aria-expanded="false" aria-controls="shortcutsMenu">⌨ 단축키</button><div id="shortcutsMenu" class="shortcuts-menu" hidden><div class="shortcuts-head"><strong>단축키 설정</strong><button id="shortcutsClose" type="button" aria-label="단축키 닫기">×</button></div><p class="shortcut-help">키를 누르면 물리 키 코드로 등록됩니다. F13–F24 풋스위치를 지원하며, 키를 길게 눌러도 한 번만 실행됩니다. ←/→와 Backspace는 재생 이동에 사용됩니다. Beat Map 보정 기본값은 F16~F21이며 아래에서 변경할 수 있습니다.</p><div id="shortcutList" class="shortcut-list"></div><div class="shortcut-actions"><button id="shortcutsReset" type="button">기본값 복원</button><button id="shortcutsExport" type="button">JSON 내보내기</button><button id="shortcutsImport" type="button">JSON 가져오기</button><input id="shortcutsFile" type="file" accept="application/json,.json" hidden></div></div></div><button id="fullscreenBtn" type="button">전체화면</button></div>
     </header>
 
     <section class="load-card" aria-label="영상 불러오기">
@@ -73,12 +73,12 @@
   </main>
   <script src="https://www.youtube.com/iframe_api"></script>
   <script src="playback-adapters.js"></script>
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
   <script src="recorder.js?v=9"></script>
   <script src="practice.js?v=4"></script>
   <script src="beat-map-core.js?v=3"></script>
   <script src="rhythm-subdivisions.js?v=1"></script>
-  <script src="beat-map.js?v=6"></script>
+  <script src="beat-map.js?v=7"></script>
   <script src="display-settings.js?v=1"></script>
 </body>
 </html>
