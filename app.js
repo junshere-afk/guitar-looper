@@ -52,7 +52,9 @@ const enterFree=(message='자유 재생')=>{clearTimer();mode='free';refresh(mes
 const resetAb=()=>{abStart=null;abEnd=null;enterFree()};
 const beginAb=()=>{if(!isValid()){enterFree('A가 B보다 앞에 오도록 지정하세요.');return}clearTimer();mode='ab';try{player.seekTo(abStart,true);player.playVideo();abTimer=setInterval(()=>{if(mode!=='ab'||!ready)return;try{if(player.getPlayerState()===YT.PlayerState.PLAYING&&player.getCurrentTime()>=abEnd-.035){player.seekTo(abStart,true);player.playVideo()}}catch{}},45);refresh('A-B 구간 반복 중')}catch{enterFree('AB 반복을 시작할 수 없습니다.')};};
 const setA=()=>{if(!ready)return;try{const wasFree=mode==='free';abStart=player.getCurrentTime();if(wasFree)abEnd=null;refresh();if(abEnd!==null)beginAb()}catch{}};
-const setB=()=>{if(!ready)return;try{abEnd=player.getCurrentTime();refresh();beginAb()}catch{}};
+try{$('autoStartOnB').checked=localStorage.getItem('guitar-looper-auto-start-on-b')!=='false'}catch{}
+$('autoStartOnB').onchange=()=>{try{localStorage.setItem('guitar-looper-auto-start-on-b',String($('autoStartOnB').checked))}catch{}};
+const setB=()=>{if(!ready)return;try{if(abStart===null&&$('autoStartOnB').checked)abStart=0;abEnd=player.getCurrentTime();refresh();beginAb()}catch{}};
 const cancelB=()=>{if(abEnd===null)return;clearTimer();abEnd=null;mode='free';refresh('B 지점을 취소했습니다.');};
 const togglePlay=()=>{clearTimeout(indexPauseTimer);indexPauseTimer=null;if(!ready)return;try{if(player.getPlayerState()===YT.PlayerState.PLAYING)player.pauseVideo();else player.playVideo();refresh()}catch{}};
 const seekHome=()=>{if(!ready)return;window.practiceManualSeek?.();try{const target=player,playing=target.getPlayerState()===YT.PlayerState.PLAYING;clearTimer();mode='free';abStart=null;abEnd=null;clearTimeout(indexPauseTimer);indexPauseTimer=null;target.seekTo(0,true);if(playing)target.playVideo();else{target.pauseVideo();indexPauseTimer=setTimeout(()=>{indexPauseTimer=null;if(player===target&&activePlayer==='backing')target.pauseVideo()},150)}refresh()}catch{}};
